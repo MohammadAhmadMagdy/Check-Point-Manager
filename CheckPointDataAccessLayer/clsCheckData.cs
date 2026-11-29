@@ -305,5 +305,16 @@ namespace CheckPointDataAccessLayer
 
             return dt;
         }
+        public static bool ResetCheckHistory()
+        {
+            string Query = "DELETE FROM Checks";
+
+            using (var Connection = clsDataAccessSettings.GetConnection())
+            using (var Command = new SQLiteCommand(Query, Connection))
+            {
+                Command.ExecuteNonQuery();
+                return true;
+            }
+        }
     }
 }

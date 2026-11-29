@@ -163,7 +163,11 @@ namespace CheckPointBusinessLayer
         {
             return GetCheckCountByGroupID(GroupID) > 0;
         }
-    
+        public static bool ResetCheckHistory()
+        {
+            return clsCheckData.ResetCheckHistory();
+        }
+
 
     }
 }
