@@ -113,7 +113,13 @@ namespace Check_Point_Manager
             DateTime CheckDate = dtpCheckDate.Value;
 
             _Check.CheckedDate = CheckDate;
-            _Check.CheckedByUserID = Convert.ToInt32(cmbUsers.SelectedValue);
+
+            if (cmbUsers.SelectedIndex != -1 &&
+                int.TryParse(cmbUsers.SelectedValue?.ToString(), out int UserID))
+            {
+                _Check.CheckedByUserID = UserID;
+            }
+            
 
             if(!_Check.Save())
             {

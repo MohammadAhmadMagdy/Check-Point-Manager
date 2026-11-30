@@ -66,8 +66,9 @@ namespace CheckPointBusinessLayer
 
         private bool _AddNew()
         {
-            this.CheckID = clsCheckData.AddNewCheck(this.GroupID, this.CheckedDate, 
-                clsUser.Current?.UserID?? -1);
+            int UserID = this.CheckedByUserID > 0 ? this.CheckedByUserID : clsUser.Current?.UserID ?? -1;
+
+            this.CheckID = clsCheckData.AddNewCheck(this.GroupID, this.CheckedDate, UserID);
 
             return this.CheckID != -1;
         }
@@ -143,7 +144,7 @@ namespace CheckPointBusinessLayer
             {
                 GroupID = GroupID,
                 CheckedDate = DateTime.Now,
-                CheckedByUserID = clsUser.Current?.UserID ?? -1
+                CheckedByUserID = -1
             };
 
             return NewCheck;

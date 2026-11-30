@@ -29,7 +29,6 @@
         private void InitializeComponent()
         {
             this.btnResetNewYear = new System.Windows.Forms.Button();
-            this.lblResetNewYearTitle = new System.Windows.Forms.Label();
             this.SuspendLayout();
             // 
             // btnResetNewYear
@@ -42,48 +41,35 @@
             this.btnResetNewYear.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnResetNewYear.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnResetNewYear.ForeColor = System.Drawing.Color.White;
-            this.btnResetNewYear.Image = global::Check_Point_Manager.Properties.Resources.settings_42;
-            this.btnResetNewYear.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btnResetNewYear.Location = new System.Drawing.Point(227, 12);
+            this.btnResetNewYear.Image = global::Check_Point_Manager.Properties.Resources.calendar_865_32__1_;
+            this.btnResetNewYear.Location = new System.Drawing.Point(12, 12);
             this.btnResetNewYear.Name = "btnResetNewYear";
-            this.btnResetNewYear.Size = new System.Drawing.Size(93, 66);
+            this.btnResetNewYear.Size = new System.Drawing.Size(158, 58);
             this.btnResetNewYear.TabIndex = 40;
-            this.btnResetNewYear.Text = "New Year";
-            this.btnResetNewYear.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
-            this.btnResetNewYear.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText;
+            this.btnResetNewYear.Text = "Reset New Year";
+            this.btnResetNewYear.TextImageRelation = System.Windows.Forms.TextImageRelation.TextBeforeImage;
             this.btnResetNewYear.UseVisualStyleBackColor = false;
             this.btnResetNewYear.Click += new System.EventHandler(this.btnResetNewYear_Click);
-            // 
-            // lblResetNewYearTitle
-            // 
-            this.lblResetNewYearTitle.AutoSize = true;
-            this.lblResetNewYearTitle.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblResetNewYearTitle.Location = new System.Drawing.Point(12, 31);
-            this.lblResetNewYearTitle.Name = "lblResetNewYearTitle";
-            this.lblResetNewYearTitle.Size = new System.Drawing.Size(159, 25);
-            this.lblResetNewYearTitle.TabIndex = 41;
-            this.lblResetNewYearTitle.Text = "Reset New Near :";
             // 
             // frmSettings
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(11F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(342, 422);
-            this.Controls.Add(this.lblResetNewYearTitle);
+            this.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.ClientSize = new System.Drawing.Size(356, 422);
             this.Controls.Add(this.btnResetNewYear);
             this.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow;
             this.Margin = new System.Windows.Forms.Padding(6);
             this.Name = "frmSettings";
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "frmSettings";
             this.ResumeLayout(false);
-            this.PerformLayout();
 
         }
 
         #endregion
 
         private System.Windows.Forms.Button btnResetNewYear;
-        private System.Windows.Forms.Label lblResetNewYearTitle;
     }
 }

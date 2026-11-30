@@ -18,70 +18,81 @@ namespace Check_Point_Manager
             InitializeComponent();
         }
 
-        private void btnResetNewYear_Click(object sender, EventArgs e)
+        private async void btnResetNewYear_Click(object sender, EventArgs e)
         {
-
-            // استخدم نفس ميثود BL التي تستدعيها frmCheckHistory._LoadAllGroupsHistory
-            // (clsCheck.GetAllChecks تخمين مني للاسم، راجع السطر ~121 في frmCheckHistory.cs)
-            DataTable dtChecks = clsCheck.LoadAllChecks();
-            DataTable dtGroups = clsGroup.LoadAllGroupsInfo();
-
-            if (dtChecks.Rows.Count == 0)
-            {
-                MessageBox.Show("No check records to archive.", "Info",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-                return;
-            }
-
-            // 1) النسخة الاحتياطية: لو فشلت نتوقف
-            if (!clsUtil.BackupDatabaseNow("PreNewYear"))
-            {
-                MessageBox.Show("Backup failed. Nothing was deleted.", "Error",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
-
-            // 2) التقرير: لو فشل نتوقف
-            string ReportPath;
-            try
-            {
-                ReportPath = clsUtil.ExportCheckHistoryReport(dtChecks, dtGroups);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Report failed. Nothing was deleted.\n" + ex.Message, "Error",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
-
-            // 3) افتح التقرير لتراجعه وتطبعه قبل أي حذف
-            System.Diagnostics.Process.Start(
-                new System.Diagnostics.ProcessStartInfo(ReportPath) { UseShellExecute = true });
-
-            // 4) تأكيد واحد بعد أن رأيت التقرير
             if (MessageBox.Show(
-                    $"Backup and report saved.\n\n{dtChecks.Rows.Count} check record(s) will be permanently deleted.\n\n" +
-                    "Have you reviewed/printed the report and want to proceed?",
-                    "Start New Year", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes)
-                return;
+                    "This will permanently delete all check history records.\n\n" +
+                    "Make sure you have a backup before proceeding.\n\nAre you sure?",
+                    "Start New Year",
+                    MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes) return;
 
-            // 5) الحذف
+            btnResetNewYear.Enabled = false;   
+            this.Cursor = Cursors.WaitCursor;
+
             try
             {
-                clsCheck.ResetCheckHistory();
+                var Prep = await Task.Run(() =>
+                {
+                    DataTable dtChecks = clsCheck.LoadAllChecks();
+                    DataTable dtGroups = clsGroup.LoadAllGroupsInfo();
+
+                    if (dtChecks.Rows.Count == 0)
+                        return (Status: "empty", Path: (string)null, Count: 0);
+
+                    if (!clsUtil.BackupDatabaseNow("PreNewYear"))
+                        return (Status: "backupFailed", Path: (string)null, Count: 0);
+
+                    string Path = clsUtil.ExportCheckHistoryReport(dtChecks, dtGroups);
+                    return (Status: "ok", Path: Path, Count: dtChecks.Rows.Count);
+                });
+
+
+                if (Prep.Status == "empty")
+                {
+                    MessageBox.Show("No check records to archive.", "Info",
+                        MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+
+                if (Prep.Status == "backupFailed")
+                {
+                    MessageBox.Show("Backup failed. Nothing was deleted.", "Error",
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+
+                System.Diagnostics.Process.Start(
+                    new System.Diagnostics.ProcessStartInfo(Prep.Path) { UseShellExecute = true });
+
+   
+                this.Cursor = Cursors.Default;
+
+                if (MessageBox.Show(
+                        $"Backup and report saved.\n\n{Prep.Count} check record(s) will be permanently deleted.\n\n" +
+                        "Have you reviewed/printed the report and want to proceed?",
+                        "Start New Year",
+                        MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes)
+                    return;
+
+  
+                this.Cursor = Cursors.WaitCursor;
+                await Task.Run(() => clsCheck.ResetCheckHistory());
+
+                MessageBox.Show("New year started ✅", "Done",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Reset failed. Data is unchanged.\n" + ex.Message, "Error",
+
+                MessageBox.Show("Operation failed. If the error occurred before the delete step, " +
+                    "nothing was deleted.\n\n" + ex.Message, "Error",
                     MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
             }
-
-            MessageBox.Show("New year started ✅", "Done",
-                MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-            // أعد تحميل جدول المجموعات في هذا الفورم هنا (استدعِ ميثود التحميل الموجودة عندك)
-
+            finally
+            {
+                this.Cursor = Cursors.Default;    
+                btnResetNewYear.Enabled = true;
+            }
         }
     }
 }
