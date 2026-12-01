@@ -252,7 +252,7 @@ namespace Check_Point_Manager
             txbGroupsFilterValue_TextChanged(null, null);
             lblGroupRecord.Text =
                 $"{dgvGroupItems.RowCount.ToString()} Items in group - Counted {clsCheck.GetCheckCountByGroupID(GroupID)} Time(s)";
-           // lblGroupCheckedCounter.Text = $"- Counted {clsCheck.GetCheckCountByGroupID(GroupID)} Time(s)";
+
 
         }
         private string _GetDefaultStockFile()
@@ -1378,10 +1378,14 @@ namespace Check_Point_Manager
 
         private void btnSettings_Click(object sender, EventArgs e)
         {
+            int GroupID = Convert.ToInt32(cmbGroups.SelectedValue);
+
             frmSettings frm = new frmSettings();
             frm.ShowDialog();
 
-
+            if (GroupID > 0)
+                lblGroupRecord.Text =
+                $"{dgvGroupItems.RowCount.ToString()} Items in group - Counted {clsCheck.GetCheckCountByGroupID(GroupID)} Time(s)";
         }
     }
 }
