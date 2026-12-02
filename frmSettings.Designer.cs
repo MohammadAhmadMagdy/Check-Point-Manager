@@ -39,12 +39,12 @@
             this.btnResetNewYear.FlatAppearance.MouseDownBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(35)))), ((int)(((byte)(61)))), ((int)(((byte)(97)))));
             this.btnResetNewYear.FlatAppearance.MouseOverBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(58)))), ((int)(((byte)(92)))), ((int)(((byte)(141)))));
             this.btnResetNewYear.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnResetNewYear.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnResetNewYear.Font = new System.Drawing.Font("Comic Sans MS", 15.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnResetNewYear.ForeColor = System.Drawing.Color.White;
-            this.btnResetNewYear.Image = global::Check_Point_Manager.Properties.Resources.calendar_865_32__1_;
-            this.btnResetNewYear.Location = new System.Drawing.Point(12, 12);
+            this.btnResetNewYear.Image = global::Check_Point_Manager.Properties.Resources.event_repeat_58dp_FFFFFF_FILL0_wght400_GRAD0_opsz48;
+            this.btnResetNewYear.Location = new System.Drawing.Point(31, 12);
             this.btnResetNewYear.Name = "btnResetNewYear";
-            this.btnResetNewYear.Size = new System.Drawing.Size(158, 58);
+            this.btnResetNewYear.Size = new System.Drawing.Size(294, 78);
             this.btnResetNewYear.TabIndex = 40;
             this.btnResetNewYear.Text = "Reset New Year";
             this.btnResetNewYear.TextImageRelation = System.Windows.Forms.TextImageRelation.TextBeforeImage;
@@ -58,12 +58,12 @@
             this.BackColor = System.Drawing.Color.WhiteSmoke;
             this.ClientSize = new System.Drawing.Size(356, 422);
             this.Controls.Add(this.btnResetNewYear);
-            this.Font = new System.Drawing.Font("Segoe UI Semibold", 14.25F, System.Drawing.FontStyle.Bold);
+            this.Font = new System.Drawing.Font("Malgun Gothic", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedToolWindow;
             this.Margin = new System.Windows.Forms.Padding(6);
             this.Name = "frmSettings";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "frmSettings";
+            this.Text = "Settings";
             this.ResumeLayout(false);
 
         }

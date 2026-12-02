@@ -399,6 +399,7 @@
     <Resource Include="Resources\calendar-865_32.png" />
     <Resource Include="Resources\calendar.png" />
     <Resource Include="Resources\mark.png" />
+    <Resource Include="Resources\event_repeat_58dp_FFFFFF_FILL0_wght400_GRAD0_opsz48.png" />
     <Content Include="Stock.db">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>

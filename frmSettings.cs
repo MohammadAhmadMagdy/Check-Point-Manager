@@ -80,6 +80,8 @@ namespace Check_Point_Manager
 
                 MessageBox.Show("New year started ✅", "Done",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                this.Close();
             }
             catch (Exception ex)
             {
